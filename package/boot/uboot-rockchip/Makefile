@@ -537,6 +537,7 @@ define Build/InstallDev
 	$(INSTALL_DIR) $(STAGING_DIR_IMAGE)
 	$(foreach img,$(UBOOT_IMAGE), \
 		$(CP) $(PKG_BUILD_DIR)/$(img) $(STAGING_DIR_IMAGE)/$(BUILD_VARIANT)-$(img);)
+		$(CP) $(PKG_BUILD_DIR)/u-boot-rockchip-spi.bin $(STAGING_DIR_IMAGE)/$(BUILD_VARIANT)-u-boot-rockchip-spi.bin || true
 endef
 
 define Package/u-boot/install/default
