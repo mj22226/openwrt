@@ -15,17 +15,17 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
 
 --- a/net/bridge/br_input.c
 +++ b/net/bridge/br_input.c
-@@ -258,6 +258,9 @@ static void __br_handle_local_finish(str
- /* note: already called with rcu_read_lock */
+@@ -263,6 +263,9 @@ static void __br_handle_local_finish(str
+  */
  static int br_handle_local_finish(struct net *net, struct sock *sk, struct sk_buff *skb)
  {
 +	struct net_bridge_port *p = br_port_get_rcu(skb->dev);
 +
 +	if (p->state != BR_STATE_DISABLED)
  	__br_handle_local_finish(skb);
+ 	kfree_skb(skb);
  
- 	/* return 1 to signal the okfn() was called so it's ok to use the skb */
-@@ -442,6 +445,17 @@ forward:
+@@ -450,6 +453,17 @@ forward:
  		goto defer_stp_filtering;
  
  	switch (p->state) {
