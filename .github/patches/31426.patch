@@ -1,0 +1,57 @@
+From d0e0995dc68918430d268d9046479bcb096c9a40 Mon Sep 17 00:00:00 2001
+From: Anari Jalakas <anari.jalakas@gmail.com>
+Date: Mon, 23 Nov 2026 13:16:42 +0200
+Subject: [PATCH] ttyd: fix early exit with libwebsockets 5.1
+
+Run the libuv loop directly to keep ttyd listening after startup.
+
+Fixes: https://github.com/openwrt/packages/issues/31418
+Signed-off-by: Anari Jalakas <anari.jalakas@gmail.com>
+---
+ utils/ttyd/Makefile                           |  2 +-
+ .../patches/110-run-libuv-loop-directly.patch | 23 +++++++++++++++++++
+ 2 files changed, 24 insertions(+), 1 deletion(-)
+ create mode 100644 utils/ttyd/patches/110-run-libuv-loop-directly.patch
+
+diff --git a/utils/ttyd/Makefile b/utils/ttyd/Makefile
+index c6733c47e90d93..df2d297b97f80a 100644
+--- a/utils/ttyd/Makefile
++++ b/utils/ttyd/Makefile
+@@ -9,7 +9,7 @@ include $(TOPDIR)/rules.mk
+ 
+ PKG_NAME:=ttyd
+ PKG_VERSION:=1.7.7
+-PKG_RELEASE:=1
++PKG_RELEASE:=2
+ 
+ PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
+ PKG_SOURCE_URL:=https://codeload.github.com/tsl0922/ttyd/tar.gz/$(PKG_VERSION)?
+diff --git a/utils/ttyd/patches/110-run-libuv-loop-directly.patch b/utils/ttyd/patches/110-run-libuv-loop-directly.patch
+new file mode 100644
+index 00000000000000..a904ce00103874
+--- /dev/null
++++ b/utils/ttyd/patches/110-run-libuv-loop-directly.patch
+@@ -0,0 +1,23 @@
++From fddd63815631223a794f3474869d5685362d5017 Mon Sep 17 00:00:00 2001
++From: Daeho Ro <40587651+daeho-ro@users.noreply.github.com>
++Date: Sat, 31 Oct 2026 21:08:38 +0900
++Subject: [PATCH] run the uv loop directly for libwebsockets 5.1
++
++With libwebsockets 5.1, lws_service() can return after one libuv loop
++iteration, allowing ttyd to enter shutdown just after it starts listening.
++Run the loop owned by ttyd until its existing signal handler stops it.
++
++Upstream: https://github.com/tsl0922/ttyd/pull/1589
++OpenWrt issue: https://github.com/openwrt/packages/issues/31418
++
++--- a/src/server.c
+++++ b/src/server.c
++@@ -610,7 +610,7 @@ int main(int argc, char **argv) {
++     uv_signal_start(&signals[i], signal_cb, sig_nums[i]);
++   }
++ 
++-  lws_service(context, 0);
+++  uv_run(server->loop, UV_RUN_DEFAULT);
++ 
++   for (int i = 0; i < sig_count; i++) {
++     uv_signal_stop(&signals[i]);
