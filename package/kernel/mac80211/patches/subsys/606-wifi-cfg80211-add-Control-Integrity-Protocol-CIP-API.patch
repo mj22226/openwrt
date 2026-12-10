@@ -47,7 +47,7 @@ backports does not hold nxpwifi.]
 
 --- a/drivers/net/wireless/ath/ath6kl/cfg80211.c
 +++ b/drivers/net/wireless/ath/ath6kl/cfg80211.c
-@@ -1125,13 +1125,15 @@ void ath6kl_cfg80211_ch_switch_notify(st
+@@ -1130,13 +1130,15 @@ void ath6kl_cfg80211_ch_switch_notify(st
  }
  
  static int ath6kl_cfg80211_add_key(struct wiphy *wiphy, struct wireless_dev *wdev,
@@ -64,7 +64,7 @@ backports does not hold nxpwifi.]
  	int seq_len;
  	u8 key_usage;
  	u8 key_type;
-@@ -1250,7 +1252,8 @@ static int ath6kl_cfg80211_add_key(struc
+@@ -1255,7 +1257,8 @@ static int ath6kl_cfg80211_add_key(struc
  }
  
  static int ath6kl_cfg80211_del_key(struct wiphy *wiphy, struct wireless_dev *wdev,
@@ -74,7 +74,7 @@ backports does not hold nxpwifi.]
  				   const u8 *mac_addr)
  {
  	struct ath6kl *ar = ath6kl_priv(wdev->netdev);
-@@ -1280,7 +1283,8 @@ static int ath6kl_cfg80211_del_key(struc
+@@ -1285,7 +1288,8 @@ static int ath6kl_cfg80211_del_key(struc
  }
  
  static int ath6kl_cfg80211_get_key(struct wiphy *wiphy, struct wireless_dev *wdev,
@@ -445,7 +445,7 @@ backports does not hold nxpwifi.]
  };
 --- a/net/mac80211/cfg.c
 +++ b/net/mac80211/cfg.c
-@@ -611,12 +611,14 @@ static int ieee80211_set_tx(struct ieee8
+@@ -615,12 +615,14 @@ static int ieee80211_set_tx(struct ieee8
  }
  
  static int ieee80211_add_key(struct wiphy *wiphy, struct wireless_dev *wdev,
@@ -461,7 +461,7 @@ backports does not hold nxpwifi.]
  	struct ieee80211_local *local = sdata->local;
  	struct sta_info *sta = NULL;
  	struct ieee80211_key *key;
-@@ -737,10 +739,12 @@ static int ieee80211_add_key(struct wiph
+@@ -741,10 +743,12 @@ static int ieee80211_add_key(struct wiph
  
  static struct ieee80211_key *
  ieee80211_lookup_key(struct ieee80211_sub_if_data *sdata, int link_id,
@@ -475,7 +475,7 @@ backports does not hold nxpwifi.]
  	struct ieee80211_key *key;
  
  	if (link_id >= 0) {
-@@ -795,8 +799,8 @@ ieee80211_lookup_key(struct ieee80211_su
+@@ -799,8 +803,8 @@ ieee80211_lookup_key(struct ieee80211_su
  }
  
  static int ieee80211_del_key(struct wiphy *wiphy, struct wireless_dev *wdev,
@@ -486,7 +486,7 @@ backports does not hold nxpwifi.]
  {
  	struct ieee80211_sub_if_data *sdata = IEEE80211_WDEV_TO_SUB_IF(wdev);
  	struct ieee80211_local *local = sdata->local;
-@@ -804,7 +808,7 @@ static int ieee80211_del_key(struct wiph
+@@ -808,7 +812,7 @@ static int ieee80211_del_key(struct wiph
  
  	lockdep_assert_wiphy(local->hw.wiphy);
  
@@ -495,7 +495,7 @@ backports does not hold nxpwifi.]
  	if (!key)
  		return -ENOENT;
  
-@@ -814,7 +818,8 @@ static int ieee80211_del_key(struct wiph
+@@ -818,7 +822,8 @@ static int ieee80211_del_key(struct wiph
  }
  
  static int ieee80211_get_key(struct wiphy *wiphy, struct wireless_dev *wdev,
@@ -505,7 +505,7 @@ backports does not hold nxpwifi.]
  			     const u8 *mac_addr, void *cookie,
  			     void (*callback)(void *cookie,
  					      struct key_params *params))
-@@ -833,7 +838,7 @@ static int ieee80211_get_key(struct wiph
+@@ -837,7 +842,7 @@ static int ieee80211_get_key(struct wiph
  
  	rcu_read_lock();
  
@@ -516,7 +516,7 @@ backports does not hold nxpwifi.]
  
 --- a/net/wireless/core.h
 +++ b/net/wireless/core.h
-@@ -443,13 +443,16 @@ void cfg80211_sme_abandon_assoc(struct w
+@@ -451,13 +451,16 @@ void cfg80211_sme_abandon_assoc(struct w
  
  /* internal helpers */
  bool cfg80211_supported_cipher_suite(struct wiphy *wiphy, u32 cipher);
@@ -537,7 +537,7 @@ backports does not hold nxpwifi.]
  			   bool send_message);
 --- a/net/wireless/ibss.c
 +++ b/net/wireless/ibss.c
-@@ -172,7 +172,8 @@ void cfg80211_clear_ibss(struct net_devi
+@@ -176,7 +176,8 @@ void cfg80211_clear_ibss(struct net_devi
  	 */
  	if (rdev->ops->del_key)
  		for (i = 0; i < 6; i++)
@@ -1061,7 +1061,7 @@ backports does not hold nxpwifi.]
  		return -EINVAL;
  
  	switch (params->cipher) {
-@@ -1188,7 +1218,7 @@ void cfg80211_upload_connect_keys(struct
+@@ -1206,7 +1236,7 @@ void cfg80211_upload_connect_keys(struct
  	for (i = 0; i < 4; i++) {
  		if (!wdev->connect_keys->params[i].cipher)
  			continue;

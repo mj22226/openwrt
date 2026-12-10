@@ -381,7 +381,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  static struct genl_family nl80211_fam __ro_after_init = {
 --- a/net/wireless/rdev-ops.h
 +++ b/net/wireless/rdev-ops.h
-@@ -1669,6 +1669,37 @@ rdev_adv_ttlm_cancel(struct cfg80211_reg
+@@ -1672,6 +1672,37 @@ rdev_adv_ttlm_cancel(struct cfg80211_reg
  	trace_rdev_return_void(wiphy);
  }
  

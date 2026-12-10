@@ -21,7 +21,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
 ---
 --- a/net/mac80211/cfg.c
 +++ b/net/mac80211/cfg.c
-@@ -1515,43 +1515,58 @@ ieee80211_assign_sta_prof_cntdwn(struct
+@@ -1519,43 +1519,58 @@ ieee80211_assign_sta_prof_cntdwn(struct
  	       sizeof(new->sta_prof_cntdwn_offs));
  }
  
@@ -93,7 +93,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  }
  
  static void
-@@ -2419,6 +2434,31 @@ static void ieee80211_free_next_beacon(s
+@@ -2426,6 +2441,31 @@ static void ieee80211_free_next_beacon(s
  	link->u.ap.next_beacon = NULL;
  }
  
@@ -125,7 +125,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  static int ieee80211_stop_ap(struct wiphy *wiphy, struct net_device *dev,
  			     unsigned int link_id)
  {
-@@ -2436,6 +2476,7 @@ static int ieee80211_stop_ap(struct wiph
+@@ -2443,6 +2483,7 @@ static int ieee80211_stop_ap(struct wiph
  	struct ieee80211_bss_conf *link_conf = link->conf;
  	u64 changes = BSS_CHANGED_BEACON_ENABLED;
  	LIST_HEAD(keys);
@@ -133,7 +133,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	bool last;
  
  	lockdep_assert_wiphy(local->hw.wiphy);
-@@ -2496,6 +2537,7 @@ static int ieee80211_stop_ap(struct wiph
+@@ -2503,6 +2544,7 @@ static int ieee80211_stop_ap(struct wiph
  	kfree(link_conf->ftmr_params);
  	link_conf->ftmr_params = NULL;
  
@@ -141,7 +141,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	link_conf->bssid_index = 0;
  	link_conf->nontransmitted = false;
  	link_conf->ema_ap = false;
-@@ -2507,7 +2549,8 @@ static int ieee80211_stop_ap(struct wiph
+@@ -2514,7 +2556,8 @@ static int ieee80211_stop_ap(struct wiph
  	__sta_info_flush(sdata, true, link_id, NULL);
  	ieee80211_btwt_flush(link);
  

@@ -16,7 +16,7 @@ Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 
 --- a/net/mac80211/rx.c
 +++ b/net/mac80211/rx.c
-@@ -4005,6 +4005,7 @@ ieee80211_rx_h_userspace_mgmt(struct iee
+@@ -4011,6 +4011,7 @@ ieee80211_rx_h_userspace_mgmt(struct iee
  		.len = rx->skb->len,
  		.link_id = rx->link_id,
  		.have_link_id = rx->link_id >= 0,

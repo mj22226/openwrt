@@ -61,7 +61,7 @@ Signed-off-by: Johannes Berg <johannes.berg@intel.com>
  }
 --- a/net/mac80211/ieee80211_i.h
 +++ b/net/mac80211/ieee80211_i.h
-@@ -2476,7 +2476,8 @@ void ieee80211_xmit(struct ieee80211_sub
+@@ -2478,7 +2478,8 @@ void ieee80211_xmit(struct ieee80211_sub
  		    struct sta_info *sta, struct sk_buff *skb);
  
  void __ieee80211_tx_skb_tid_band(struct ieee80211_sub_if_data *sdata,
@@ -71,7 +71,7 @@ Signed-off-by: Johannes Berg <johannes.berg@intel.com>
  				 enum nl80211_band band);
  
  static inline bool ieee80211_require_encrypted_assoc(__le16 fc,
-@@ -2498,18 +2499,20 @@ ieee80211_tx_skb_tid_band(struct ieee802
+@@ -2500,18 +2501,20 @@ ieee80211_tx_skb_tid_band(struct ieee802
  			  enum nl80211_band band)
  {
  	rcu_read_lock();
@@ -97,7 +97,7 @@ Signed-off-by: Johannes Berg <johannes.berg@intel.com>
  /**
 --- a/net/mac80211/offchannel.c
 +++ b/net/mac80211/offchannel.c
-@@ -1031,7 +1031,7 @@ int ieee80211_mgmt_tx(struct wiphy *wiph
+@@ -1038,7 +1038,7 @@ int ieee80211_mgmt_tx(struct wiphy *wiph
  	}
  
  	if (!need_offchan) {
@@ -108,7 +108,7 @@ Signed-off-by: Johannes Berg <johannes.berg@intel.com>
  	}
 --- a/net/mac80211/rx.c
 +++ b/net/mac80211/rx.c
-@@ -4128,7 +4128,7 @@ ieee80211_rx_h_action_return(struct ieee
+@@ -4134,7 +4134,7 @@ ieee80211_rx_h_action_return(struct ieee
  					local->hw.offchannel_tx_hw_queue;
  		}
  
@@ -130,7 +130,7 @@ Signed-off-by: Johannes Berg <johannes.berg@intel.com>
  
 --- a/net/mac80211/tx.c
 +++ b/net/mac80211/tx.c
-@@ -6480,7 +6480,8 @@ void ieee80211_unreserve_tid(struct ieee
+@@ -6532,7 +6532,8 @@ void ieee80211_unreserve_tid(struct ieee
  EXPORT_SYMBOL(ieee80211_unreserve_tid);
  
  void __ieee80211_tx_skb_tid_band(struct ieee80211_sub_if_data *sdata,
@@ -140,7 +140,7 @@ Signed-off-by: Johannes Berg <johannes.berg@intel.com>
  				 enum nl80211_band band)
  {
  	const struct ieee80211_hdr *hdr = (void *)skb->data;
-@@ -6532,12 +6533,13 @@ void __ieee80211_tx_skb_tid_band(struct
+@@ -6584,12 +6585,13 @@ void __ieee80211_tx_skb_tid_band(struct
  	 */
  	local_bh_disable();
  	IEEE80211_SKB_CB(skb)->band = band;
@@ -156,7 +156,7 @@ Signed-off-by: Johannes Berg <johannes.berg@intel.com>
  {
  	struct ieee80211_chanctx_conf *chanctx_conf;
  	enum nl80211_band band;
-@@ -6563,7 +6565,7 @@ void ieee80211_tx_skb_tid(struct ieee802
+@@ -6615,7 +6617,7 @@ void ieee80211_tx_skb_tid(struct ieee802
  		band = 0;
  	}
  

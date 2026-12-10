@@ -86,7 +86,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	[NL80211_ATTR_CRIT_UPDATE_ID] = NLA_POLICY_MIN(NLA_U32, 1),
  	[NL80211_ATTR_MLO_ADV_TTLM_LINKS] = NLA_POLICY_MIN(NLA_U16, 1),
  	[NL80211_ATTR_MLO_ADV_TTLM_SWITCH_TIME] =
-@@ -18274,6 +18301,397 @@ static int nl80211_set_qos_map(struct sk
+@@ -18275,6 +18302,397 @@ static int nl80211_set_qos_map(struct sk
  	return ret;
  }
  
@@ -484,7 +484,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  static int nl80211_add_tx_ts(struct sk_buff *skb, struct genl_info *info)
  {
  	struct cfg80211_registered_device *rdev = info->user_ptr[0];
-@@ -20509,6 +20927,18 @@ static const struct genl_small_ops nl802
+@@ -20510,6 +20928,18 @@ static const struct genl_small_ops nl802
  		.flags = GENL_UNS_ADMIN_PERM,
  		.internal_flags = IFLAGS(NL80211_FLAG_NEED_NETDEV_UP),
  	},

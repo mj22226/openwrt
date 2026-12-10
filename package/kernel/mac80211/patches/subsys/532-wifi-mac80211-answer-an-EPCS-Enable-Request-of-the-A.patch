@@ -100,7 +100,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	NUM_NL80211_EXT_FEATURES,
 --- a/net/mac80211/cfg.c
 +++ b/net/mac80211/cfg.c
-@@ -6593,6 +6593,15 @@ ieee80211_set_epcs(struct wiphy *wiphy,
+@@ -6607,6 +6607,15 @@ ieee80211_set_epcs(struct wiphy *wiphy,
  }
  
  static int
@@ -116,7 +116,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  ieee80211_set_sta_epcs(struct wiphy *wiphy, struct net_device *dev,
  		       struct cfg80211_sta_epcs_params *params)
  {
-@@ -6762,6 +6771,7 @@ const struct cfg80211_ops mac80211_confi
+@@ -6776,6 +6785,7 @@ const struct cfg80211_ops mac80211_confi
  	.assoc_ml_reconf = ieee80211_assoc_ml_reconf,
  	.set_epcs = ieee80211_set_epcs,
  	.set_sta_epcs = ieee80211_set_sta_epcs,
@@ -474,7 +474,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	return rdev_set_epcs(rdev, dev, val);
 --- a/net/wireless/rdev-ops.h
 +++ b/net/wireless/rdev-ops.h
-@@ -1728,4 +1728,20 @@ rdev_set_sta_epcs(struct cfg80211_regist
+@@ -1731,4 +1731,20 @@ rdev_set_sta_epcs(struct cfg80211_regist
  	return ret;
  }
  

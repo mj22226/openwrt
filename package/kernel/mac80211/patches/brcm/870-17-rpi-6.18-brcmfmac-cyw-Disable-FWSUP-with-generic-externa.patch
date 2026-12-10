@@ -22,7 +22,7 @@ Signed-off-by: Phil Elwell <phil@raspberrypi.com>
 
 --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c
 +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/cyw/core.c
-@@ -269,6 +269,11 @@ static void brcmf_cyw_feat_attach(struct
+@@ -272,6 +272,11 @@ static void brcmf_cyw_feat_attach(struct
  		drvr->ops->external_auth = brcmf_cyw_external_auth;
  	} else {
  		brcmf_dbg(INFO, "using generic external SAE support\n");

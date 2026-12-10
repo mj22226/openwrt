@@ -23,7 +23,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
 ---
 --- a/net/mac80211/offchannel.c
 +++ b/net/mac80211/offchannel.c
-@@ -828,6 +828,7 @@ int ieee80211_mgmt_tx(struct wiphy *wiph
+@@ -835,6 +835,7 @@ int ieee80211_mgmt_tx(struct wiphy *wiph
  {
  	struct ieee80211_sub_if_data *sdata = IEEE80211_WDEV_TO_SUB_IF(wdev);
  	struct ieee80211_local *local = sdata->local;
@@ -31,7 +31,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	struct sk_buff *skb;
  	struct sta_info *sta = NULL;
  	const struct ieee80211_mgmt *mgmt = (void *)params->buf;
-@@ -1005,8 +1006,11 @@ int ieee80211_mgmt_tx(struct wiphy *wiph
+@@ -1009,8 +1010,11 @@ int ieee80211_mgmt_tx(struct wiphy *wiph
  
  	data = skb_put_data(skb, params->buf, params->len);
  
@@ -44,7 +44,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	    (sdata->vif.type == NL80211_IFTYPE_AP ||
  	     sdata->vif.type == NL80211_IFTYPE_MESH_POINT ||
  	     sdata->vif.type == NL80211_IFTYPE_ADHOC) &&
-@@ -1017,7 +1021,7 @@ int ieee80211_mgmt_tx(struct wiphy *wiph
+@@ -1021,7 +1025,7 @@ int ieee80211_mgmt_tx(struct wiphy *wiph
  		rcu_read_lock();
  
  		if (sdata->vif.type == NL80211_IFTYPE_AP)

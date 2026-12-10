@@ -30,7 +30,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
 ---
 --- a/net/mac80211/cfg.c
 +++ b/net/mac80211/cfg.c
-@@ -3843,7 +3843,7 @@ static int ieee80211_set_txq_params(stru
+@@ -3854,7 +3854,7 @@ static int ieee80211_set_txq_params(stru
  	 */
  	p.uapsd = false;
  
