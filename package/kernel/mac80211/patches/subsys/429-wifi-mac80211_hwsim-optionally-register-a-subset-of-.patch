@@ -50,7 +50,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  };
  
  #if IS_REACHABLE(CONFIG_VIRTIO)
-@@ -4953,6 +4964,7 @@ struct hwsim_new_radio_params {
+@@ -4959,6 +4970,7 @@ struct hwsim_new_radio_params {
  	bool p2p_device;
  	bool use_chanctx;
  	bool multi_radio;
@@ -58,7 +58,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	bool destroy_on_close;
  	const char *hwname;
  	bool no_vif;
-@@ -5075,6 +5087,12 @@ static int append_radio_msg(struct sk_bu
+@@ -5081,6 +5093,12 @@ static int append_radio_msg(struct sk_bu
  			return ret;
  	}
  
@@ -71,7 +71,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	if (param->hwname) {
  		ret = nla_put(skb, HWSIM_ATTR_RADIO_NAME,
  			      strlen(param->hwname), param->hwname);
-@@ -6490,6 +6508,9 @@ static int mac80211_hwsim_new_radio(stru
+@@ -6496,6 +6514,9 @@ static int mac80211_hwsim_new_radio(stru
  	if (WARN_ON(param->channels > 1 && !param->use_chanctx))
  		return -EINVAL;
  
@@ -81,7 +81,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	spin_lock_bh(&hwsim_radio_lock);
  	idx = hwsim_radio_idx++;
  	spin_unlock_bh(&hwsim_radio_lock);
-@@ -6598,8 +6619,9 @@ static int mac80211_hwsim_new_radio(stru
+@@ -6604,8 +6625,9 @@ static int mac80211_hwsim_new_radio(stru
  		data->if_limits[n_limits].types = BIT(NL80211_IFTYPE_NAN);
  		n_limits++;
  
@@ -93,7 +93,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  
  		hw->wiphy->nan_capa.flags = WIPHY_NAN_FLAGS_CONFIGURABLE_SYNC |
  					    WIPHY_NAN_FLAGS_USERSPACE_DE;
-@@ -6793,6 +6815,9 @@ static int mac80211_hwsim_new_radio(stru
+@@ -6799,6 +6821,9 @@ static int mac80211_hwsim_new_radio(stru
  	for (band = NL80211_BAND_2GHZ; band < NUM_NL80211_BANDS; band++) {
  		struct ieee80211_supported_band *sband = &data->bands[band];
  
@@ -103,7 +103,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  		sband->band = band;
  
  		switch (band) {
-@@ -7062,6 +7087,7 @@ static int mac80211_hwsim_get_radio(stru
+@@ -7068,6 +7093,7 @@ static int mac80211_hwsim_get_radio(stru
  {
  	void *hdr;
  	struct hwsim_new_radio_params param = { };
@@ -111,7 +111,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	int res = -EMSGSIZE;
  
  	hdr = genlmsg_put(skb, portid, seq, &hwsim_genl_family, flags,
-@@ -7086,6 +7112,10 @@ static int mac80211_hwsim_get_radio(stru
+@@ -7092,6 +7118,10 @@ static int mac80211_hwsim_get_radio(stru
  	param.channels = data->channels;
  	param.hwname = wiphy_name(data->hw->wiphy);
  	param.pmsr_capa = &data->pmsr_capa;
@@ -122,7 +122,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	param.background_radar =
  		wiphy_ext_feature_isset(data->hw->wiphy,
  					NL80211_EXT_FEATURE_RADAR_BACKGROUND);
-@@ -7586,12 +7616,13 @@ static int parse_pmsr_capa(const struct
+@@ -7596,12 +7626,13 @@ static int parse_pmsr_capa(const struct
  #define HWSIM_MAX_RADIOS		16
  #define HWSIM_MAX_RADIO_FREQ_RANGES	8
  
@@ -138,7 +138,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  		{ hwsim_channels_2ghz, ARRAY_SIZE(hwsim_channels_2ghz) },
  		{ hwsim_channels_5ghz, ARRAY_SIZE(hwsim_channels_5ghz) },
  		{ hwsim_channels_6ghz, ARRAY_SIZE(hwsim_channels_6ghz) },
-@@ -7603,10 +7634,13 @@ static bool hwsim_freq_range_covers(cons
+@@ -7613,10 +7644,13 @@ static bool hwsim_freq_range_covers(cons
  	};
  	int i, j;
  
@@ -155,7 +155,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  				return true;
  		}
  	}
-@@ -7616,7 +7650,7 @@ static bool hwsim_freq_range_covers(cons
+@@ -7626,7 +7660,7 @@ static bool hwsim_freq_range_covers(cons
  
  static int hwsim_freq_range_parse(const struct nlattr *attr,
  				  struct wiphy_radio_freq_range *range,
@@ -164,7 +164,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  {
  	struct nlattr *tb[NL80211_WIPHY_RADIO_FREQ_ATTR_MAX + 1];
  	int ret;
-@@ -7641,9 +7675,9 @@ static int hwsim_freq_range_parse(const
+@@ -7651,9 +7685,9 @@ static int hwsim_freq_range_parse(const
  		return -EINVAL;
  	}
  
@@ -176,7 +176,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  		return -EINVAL;
  	}
  
-@@ -7704,7 +7738,7 @@ static bool hwsim_freq_ranges_overlap(co
+@@ -7714,7 +7748,7 @@ static bool hwsim_freq_ranges_overlap(co
   * Returns the number of radios; on success, the caller frees *radio_out and
   * *range_out, which holds the ranges of all radios.
   */
@@ -185,7 +185,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  			      struct genl_info *info,
  			      struct wiphy_radio **radio_out,
  			      struct wiphy_radio_freq_range **range_out)
-@@ -7732,7 +7766,8 @@ static int hwsim_radios_parse(const stru
+@@ -7742,7 +7776,8 @@ static int hwsim_radios_parse(const stru
  		nla_for_each_nested_type(freq,
  					 NL80211_WIPHY_RADIO_ATTR_FREQ_RANGE,
  					 radio, rem_freq) {
@@ -195,7 +195,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  			if (ret)
  				goto err;
  			out[i].n_freq_range++;
-@@ -7791,6 +7826,17 @@ static int hwsim_new_radio_nl(struct sk_
+@@ -7801,6 +7836,17 @@ static int hwsim_new_radio_nl(struct sk_
  	if (info->attrs[HWSIM_ATTR_MULTI_RADIO])
  		param.multi_radio = true;
  
@@ -213,7 +213,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	if (info->attrs[HWSIM_ATTR_SUPPORT_BACKGROUND_RADAR])
  		param.background_radar = true;
  
-@@ -7848,6 +7894,11 @@ static int hwsim_new_radio_nl(struct sk_
+@@ -7858,6 +7904,11 @@ static int hwsim_new_radio_nl(struct sk_
  				       "NAN is not supported on multi-radio wiphys");
  			return -EINVAL;
  		}
@@ -225,7 +225,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  		param.iftypes |= BIT(NL80211_IFTYPE_NAN) |
  				 BIT(NL80211_IFTYPE_NAN_DATA);
  	}
-@@ -7897,8 +7948,9 @@ static int hwsim_new_radio_nl(struct sk_
+@@ -7907,8 +7958,9 @@ static int hwsim_new_radio_nl(struct sk_
  	}
  
  	if (info->attrs[HWSIM_ATTR_RADIOS]) {
@@ -237,7 +237,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  		if (ret < 0)
  			goto out_free;
  
-@@ -8494,6 +8546,9 @@ static int __init init_mac80211_hwsim(vo
+@@ -8504,6 +8556,9 @@ static int __init init_mac80211_hwsim(vo
  	if (channels < 1)
  		return -EINVAL;
  
@@ -247,7 +247,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	err = rhashtable_init(&hwsim_radios_rht, &hwsim_rht_params);
  	if (err)
  		return err;
-@@ -8592,6 +8647,7 @@ static int __init init_mac80211_hwsim(vo
+@@ -8602,6 +8657,7 @@ static int __init init_mac80211_hwsim(vo
  		param.p2p_device = support_p2p_device;
  		param.mlo = mlo;
  		param.multi_radio = multi_radio;

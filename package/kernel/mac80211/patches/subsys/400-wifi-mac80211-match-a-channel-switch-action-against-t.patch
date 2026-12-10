@@ -42,7 +42,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  			break;
 --- a/net/mac80211/rx.c
 +++ b/net/mac80211/rx.c
-@@ -3624,6 +3624,19 @@ ieee80211_process_rx_twt_action(struct i
+@@ -3630,6 +3630,19 @@ ieee80211_process_rx_twt_action(struct i
  	return false;
  }
  
@@ -62,7 +62,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  static ieee80211_rx_result debug_noinline
  ieee80211_rx_h_action(struct ieee80211_rx_data *rx)
  {
-@@ -3731,7 +3744,8 @@ ieee80211_rx_h_action(struct ieee80211_r
+@@ -3737,7 +3750,8 @@ ieee80211_rx_h_action(struct ieee80211_r
  			break;
  		if (!rx->sta)
  			break;
@@ -72,7 +72,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  			break;
  		if (mgmt->u.action.action_code !=
  				WLAN_PUB_ACTION_EXT_CHANSW_ANN)
-@@ -3820,7 +3834,7 @@ ieee80211_rx_h_action(struct ieee80211_r
+@@ -3826,7 +3840,7 @@ ieee80211_rx_h_action(struct ieee80211_r
  			ieee80211_process_measurement_req(sdata, mgmt, len);
  			goto handled;
  		case WLAN_ACTION_SPCT_CHL_SWITCH: {
@@ -81,7 +81,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  			if (len < IEEE80211_MIN_ACTION_SIZE(chan_switch))
  				break;
  
-@@ -3830,7 +3844,7 @@ ieee80211_rx_h_action(struct ieee80211_r
+@@ -3836,7 +3850,7 @@ ieee80211_rx_h_action(struct ieee80211_r
  				break;
  
  			if (sdata->vif.type == NL80211_IFTYPE_STATION)

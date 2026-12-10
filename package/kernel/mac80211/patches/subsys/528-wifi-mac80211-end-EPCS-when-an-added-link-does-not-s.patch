@@ -27,7 +27,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
 ---
 --- a/net/mac80211/mlme.c
 +++ b/net/mac80211/mlme.c
-@@ -6210,14 +6210,6 @@ static bool ieee80211_assoc_config_link(
+@@ -6209,14 +6209,6 @@ static bool ieee80211_assoc_config_link(
  			bss_conf->epcs_support = bss_conf->eht_support &&
  				!!(elems->eht_cap->fixed.mac_cap_info[0] &
  				   IEEE80211_EHT_MAC_CAP0_EPCS_PRIO_ACCESS);
@@ -42,7 +42,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  		} else {
  			bss_conf->eht_support = false;
  			bss_conf->epcs_support = false;
-@@ -6230,6 +6222,13 @@ static bool ieee80211_assoc_config_link(
+@@ -6229,6 +6221,13 @@ static bool ieee80211_assoc_config_link(
  		bss_conf->epcs_support = false;
  	}
  

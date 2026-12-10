@@ -13,7 +13,7 @@ Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 ---
 --- a/net/wireless/nl80211.c
 +++ b/net/wireless/nl80211.c
-@@ -19289,7 +19289,7 @@ static int nl80211_assoc_ml_reconf(struc
+@@ -19290,7 +19290,7 @@ static int nl80211_assoc_ml_reconf(struc
  					    IEEE80211_MLD_MAX_NUM_LINKS,
  					    NULL, 0, info);
  		if (err)

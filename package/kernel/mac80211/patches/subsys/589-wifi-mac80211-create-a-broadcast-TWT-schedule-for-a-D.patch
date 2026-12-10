@@ -63,7 +63,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
 ---
 --- a/net/mac80211/cfg.c
 +++ b/net/mac80211/cfg.c
-@@ -2239,6 +2239,8 @@ static int ieee80211_start_ap(struct wip
+@@ -2243,6 +2243,8 @@ static int ieee80211_start_ap(struct wip
  	link_conf->enable_beacon = true;
  	link_conf->allow_p2p_go_ps = sdata->vif.p2p;
  	link_conf->twt_responder = params->twt_responder;
@@ -72,7 +72,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	link_conf->he_obss_pd = params->he_obss_pd;
  	link_conf->he_bss_color = params->beacon.he_bss_color;
  	link_conf->s1g_long_beacon_period = params->s1g_long_beacon_period;
-@@ -2359,6 +2361,9 @@ static int ieee80211_change_beacon(struc
+@@ -2366,6 +2368,9 @@ static int ieee80211_change_beacon(struc
  
  	link_conf = link->conf;
  
@@ -82,7 +82,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	if (params->csa_update)
  		return ieee80211_update_csa_beacons(sdata, link, params);
  
-@@ -2546,6 +2551,8 @@ static int ieee80211_stop_ap(struct wiph
+@@ -2553,6 +2558,8 @@ static int ieee80211_stop_ap(struct wiph
  	link_conf->fils_discovery.max_interval = 0;
  	link_conf->unsol_bcast_probe_resp_interval = 0;
  
@@ -91,7 +91,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	__sta_info_flush(sdata, true, link_id, NULL);
  	ieee80211_btwt_flush(link);
  
-@@ -6812,6 +6819,7 @@ ieee80211_add_btwt(struct wiphy *wiphy,
+@@ -6826,6 +6833,7 @@ ieee80211_add_btwt(struct wiphy *wiphy,
  	if (!link)
  		return -ENOLINK;
  
@@ -975,7 +975,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	}
 --- a/include/net/mac80211.h
 +++ b/include/net/mac80211.h
-@@ -4109,7 +4109,10 @@ enum ieee80211_reconfig_type {
+@@ -4110,7 +4110,10 @@ enum ieee80211_reconfig_type {
   * @params: the parameters that user space set
   * @start_tsf: TSF of the start of a service period, a multiple of 1024 us;
   *	the other service periods start a multiple of the TWT Wake Interval

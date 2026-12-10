@@ -192,7 +192,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  };
  
  /* policy for the key attributes */
-@@ -19284,6 +19296,90 @@ nl80211_set_ttlm(struct sk_buff *skb, st
+@@ -19285,6 +19297,90 @@ nl80211_set_ttlm(struct sk_buff *skb, st
  	return rdev_set_ttlm(rdev, dev, &params);
  }
  
@@ -283,7 +283,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  static int nl80211_assoc_ml_reconf(struct sk_buff *skb, struct genl_info *info)
  {
  	struct cfg80211_registered_device *rdev = info->user_ptr[0];
-@@ -20588,6 +20684,12 @@ static const struct genl_small_ops nl802
+@@ -20589,6 +20685,12 @@ static const struct genl_small_ops nl802
  		.internal_flags = IFLAGS(NL80211_FLAG_NEED_NETDEV_UP),
  	},
  	{
@@ -296,7 +296,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  		.cmd = NL80211_CMD_ASSOC_MLO_RECONF,
  		.doit = nl80211_assoc_ml_reconf,
  		.flags = GENL_UNS_ADMIN_PERM,
-@@ -21565,6 +21667,142 @@ void cfg80211_crit_update_done(struct ne
+@@ -21566,6 +21668,142 @@ void cfg80211_crit_update_done(struct ne
  }
  EXPORT_SYMBOL(cfg80211_crit_update_done);
  
@@ -441,7 +441,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  {
 --- a/net/wireless/rdev-ops.h
 +++ b/net/wireless/rdev-ops.h
-@@ -1593,6 +1593,34 @@ rdev_set_ttlm(struct cfg80211_registered
+@@ -1596,6 +1596,34 @@ rdev_set_ttlm(struct cfg80211_registered
  	return ret;
  }
  
@@ -708,15 +708,15 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	NUM_NL80211_EXT_FEATURES,
 --- a/net/wireless/core.c
 +++ b/net/wireless/core.c
-@@ -1759,6 +1759,8 @@ static int cfg80211_netdev_notifier_call
+@@ -1766,6 +1766,8 @@ static int cfg80211_netdev_notifier_call
  	case NETDEV_DOWN:
  		wiphy_lock(&rdev->wiphy);
  		cfg80211_update_iface_num(rdev, wdev->iftype, -1);
 +		/* after the driver removed the interface in ndo_stop */
 +		nl80211_adv_ttlm_drop(wdev);
  		if (rdev->scan_req && rdev->scan_req->req.wdev == wdev) {
- 			if (WARN_ON(!rdev->scan_req->notified &&
- 				    (!rdev->int_scan_req ||
+ 			if (!rdev->scan_req->notified &&
+ 			    (!rdev->int_scan_req ||
 --- a/net/wireless/util.c
 +++ b/net/wireless/util.c
 @@ -21,6 +21,7 @@
@@ -727,7 +727,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  #include "rdev-ops.h"
  
  
-@@ -1249,6 +1250,7 @@ int cfg80211_change_iface(struct cfg8021
+@@ -1266,6 +1267,7 @@ int cfg80211_change_iface(struct cfg8021
  
  		cfg80211_process_rdev_events(rdev);
  		cfg80211_mlme_purge_registrations(dev->ieee80211_ptr);

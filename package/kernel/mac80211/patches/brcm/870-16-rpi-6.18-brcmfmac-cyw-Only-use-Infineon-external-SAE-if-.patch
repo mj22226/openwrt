@@ -41,7 +41,7 @@ Signed-off-by: Phil Elwell <phil@raspberrypi.com>
  
  #include "vops.h"
  #include "fwil_types.h"
-@@ -232,10 +233,43 @@ brcmf_cyw_external_auth(struct wiphy *wi
+@@ -235,10 +236,43 @@ brcmf_cyw_external_auth(struct wiphy *wi
  	return ret;
  }
  
@@ -88,7 +88,7 @@ Signed-off-by: Phil Elwell <phil@raspberrypi.com>
  }
  
  static s32
-@@ -373,9 +407,9 @@ static void brcmf_cyw_register_event_han
+@@ -376,9 +410,9 @@ static void brcmf_cyw_register_event_han
  }
  
  const struct brcmf_fwvid_ops brcmf_cyw_ops = {

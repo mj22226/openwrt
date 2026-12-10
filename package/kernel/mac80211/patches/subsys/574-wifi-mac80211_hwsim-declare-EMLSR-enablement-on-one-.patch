@@ -16,7 +16,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
 ---
 --- a/drivers/net/wireless/virtual/mac80211_hwsim_main.c
 +++ b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-@@ -7905,6 +7905,8 @@ static const struct wiphy_iftype_ext_cap
+@@ -7911,6 +7911,8 @@ static const struct wiphy_iftype_ext_cap
  		.eml_capabilities = IEEE80211_EML_CAP_EMLSR_SUPP |
  				    IEEE80211_EML_CAP_EMLMR_SUPPORT,
  		.mld_capa_and_ops = MAC80211_HWSIM_MLD_CAPA_OPS,

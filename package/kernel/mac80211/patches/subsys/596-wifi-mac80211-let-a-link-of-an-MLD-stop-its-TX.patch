@@ -90,7 +90,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	if (link->sdata->vif.type == NL80211_IFTYPE_STATION)
 --- a/net/mac80211/offchannel.c
 +++ b/net/mac80211/offchannel.c
-@@ -828,13 +828,13 @@ int ieee80211_mgmt_tx(struct wiphy *wiph
+@@ -835,13 +835,13 @@ int ieee80211_mgmt_tx(struct wiphy *wiph
  {
  	struct ieee80211_sub_if_data *sdata = IEEE80211_WDEV_TO_SUB_IF(wdev);
  	struct ieee80211_local *local = sdata->local;
@@ -106,7 +106,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	u32 flags;
  	int ret;
  	u8 *data;
-@@ -967,6 +967,7 @@ int ieee80211_mgmt_tx(struct wiphy *wiph
+@@ -971,6 +971,7 @@ int ieee80211_mgmt_tx(struct wiphy *wiph
  			}
  
  			if (ether_addr_equal(conf->addr, mgmt->sa)) {
@@ -114,7 +114,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  				/* If userspace requested Tx on a specific link
  				 * use the same link id if the link bss is matching
  				 * the requested chan.
-@@ -997,6 +998,20 @@ int ieee80211_mgmt_tx(struct wiphy *wiph
+@@ -1001,6 +1002,20 @@ int ieee80211_mgmt_tx(struct wiphy *wiph
  		goto out_unlock;
  	}
  
@@ -135,7 +135,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	skb = dev_alloc_skb(local->hw.extra_tx_headroom + params->len);
  	if (!skb) {
  		ret = -ENOMEM;
-@@ -1006,9 +1021,6 @@ int ieee80211_mgmt_tx(struct wiphy *wiph
+@@ -1010,9 +1025,6 @@ int ieee80211_mgmt_tx(struct wiphy *wiph
  
  	data = skb_put_data(skb, params->buf, params->len);
  
@@ -193,7 +193,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  #ifdef CPTCFG_MAC80211_VERBOSE_DEBUG
  		if (WARN_ON_ONCE(q >= local->hw.queues)) {
  			__skb_unlink(skb, skbs);
-@@ -4056,7 +4088,10 @@ static bool ieee80211_drop_unauth_port(s
+@@ -4082,7 +4114,10 @@ static bool ieee80211_drop_unauth_port(s
  	return true;
  }
  
@@ -205,7 +205,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  static bool ieee80211_ap_link_running(struct ieee80211_sub_if_data *sdata,
  				      unsigned int link_id)
  {
-@@ -4064,7 +4099,8 @@ static bool ieee80211_ap_link_running(st
+@@ -4090,7 +4125,8 @@ static bool ieee80211_ap_link_running(st
  					   struct ieee80211_sub_if_data, u.ap);
  	struct ieee80211_link_data *link = rcu_dereference(ap->link[link_id]);
  
@@ -215,7 +215,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  }
  
  /* the AP of the link of a group addressed frame can stop after the enqueue */
-@@ -4151,9 +4187,15 @@ begin:
+@@ -4177,9 +4213,15 @@ begin:
  		goto begin;
  	}
  

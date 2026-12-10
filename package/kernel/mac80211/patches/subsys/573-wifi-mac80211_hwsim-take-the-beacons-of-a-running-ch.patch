@@ -12,7 +12,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
 ---
 --- a/drivers/net/wireless/virtual/mac80211_hwsim_main.c
 +++ b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-@@ -8244,6 +8244,8 @@ static int mac80211_hwsim_new_radio(stru
+@@ -8250,6 +8250,8 @@ static int mac80211_hwsim_new_radio(stru
  	wiphy_ext_feature_set(hw->wiphy, NL80211_EXT_FEATURE_AP_BCAST_TWT);
  	wiphy_ext_feature_set(hw->wiphy,
  			      NL80211_EXT_FEATURE_AP_RESTRICTED_TWT);

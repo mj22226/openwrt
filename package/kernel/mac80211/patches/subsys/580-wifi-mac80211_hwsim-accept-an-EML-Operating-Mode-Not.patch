@@ -23,7 +23,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
 ---
 --- a/drivers/net/wireless/virtual/mac80211_hwsim_main.c
 +++ b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
-@@ -5359,6 +5359,18 @@ static int mac80211_hwsim_change_sta_lin
+@@ -5365,6 +5365,18 @@ static int mac80211_hwsim_change_sta_lin
  	return 0;
  }
  
@@ -42,7 +42,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  static void
  mac80211_hwsim_link_sta_statistics(struct ieee80211_hw *hw,
  				   struct ieee80211_vif *vif,
-@@ -6357,6 +6369,7 @@ static const struct ieee80211_ops mac802
+@@ -6363,6 +6375,7 @@ static const struct ieee80211_ops mac802
  	.adv_ttlm_cancel = mac80211_hwsim_adv_ttlm_cancel,
  	.set_sta_ttlm = mac80211_hwsim_set_sta_ttlm,
  	.sta_set_epcs = mac80211_hwsim_sta_set_epcs,
@@ -50,7 +50,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  };
  
  struct hwsim_new_radio_params {
-@@ -7912,6 +7925,7 @@ static const struct wiphy_iftype_ext_cap
+@@ -7918,6 +7931,7 @@ static const struct wiphy_iftype_ext_cap
  		.extended_capabilities = iftypes_ext_capa_sta,
  		.extended_capabilities_mask = iftypes_ext_capa_sta,
  		.extended_capabilities_len = sizeof(iftypes_ext_capa_sta),

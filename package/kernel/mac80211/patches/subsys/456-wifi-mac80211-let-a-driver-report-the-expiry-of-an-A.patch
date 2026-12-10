@@ -17,7 +17,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
 ---
 --- a/include/net/mac80211.h
 +++ b/include/net/mac80211.h
-@@ -6161,6 +6161,21 @@ void ieee80211_crit_update_done(struct i
+@@ -6162,6 +6162,21 @@ void ieee80211_crit_update_done(struct i
  				unsigned int link_id, u32 crit_update_id);
  
  /**
@@ -54,7 +54,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  #ifdef CPTCFG_MAC80211_DEBUGFS
 --- a/net/mac80211/iface.c
 +++ b/net/mac80211/iface.c
-@@ -874,6 +874,8 @@ static int ieee80211_stop(struct net_dev
+@@ -876,6 +876,8 @@ static int ieee80211_stop(struct net_dev
  	guard(wiphy)(sdata->local->hw.wiphy);
  
  	wiphy_work_cancel(sdata->local->hw.wiphy, &sdata->activate_links_work);
@@ -63,7 +63,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  
  	/* Under the wiphy lock, before this interface stops, request the stop
  	 * of the links of the other BSSs of each MBSSID set of this interface.
-@@ -918,6 +920,9 @@ static void ieee80211_teardown_sdata(str
+@@ -920,6 +922,9 @@ static void ieee80211_teardown_sdata(str
  	if (WARN_ON(!list_empty(&sdata->work.entry)))
  		wiphy_work_cancel(sdata->local->hw.wiphy, &sdata->work);
  
@@ -73,7 +73,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	/* free extra data */
  	ieee80211_free_keys(sdata, false);
  
-@@ -1906,6 +1911,35 @@ static void ieee80211_activate_links_wor
+@@ -1935,6 +1940,35 @@ static void ieee80211_activate_links_wor
  	sdata->desired_active_links = 0;
  }
  
@@ -109,7 +109,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  /*
   * Helper function to initialise an interface to a specific type.
   */
-@@ -1944,6 +1978,9 @@ static void ieee80211_setup_sdata(struct
+@@ -1973,6 +2007,9 @@ static void ieee80211_setup_sdata(struct
  	wiphy_work_init(&sdata->work, ieee80211_iface_work);
  	wiphy_work_init(&sdata->activate_links_work,
  			ieee80211_activate_links_work);

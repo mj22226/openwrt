@@ -44,7 +44,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
   *	holds. Without %NL80211_ATTR_MLO_TTLM_DLINK and
 --- a/net/mac80211/cfg.c
 +++ b/net/mac80211/cfg.c
-@@ -6712,6 +6712,9 @@ ieee80211_set_ttlm(struct wiphy *wiphy,
+@@ -6726,6 +6726,9 @@ ieee80211_set_ttlm(struct wiphy *wiphy,
  
  	lockdep_assert_wiphy(sdata->local->hw.wiphy);
  

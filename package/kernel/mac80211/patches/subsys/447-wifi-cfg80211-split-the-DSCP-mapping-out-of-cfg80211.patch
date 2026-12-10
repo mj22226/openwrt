@@ -85,20 +85,25 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	/* skb->priority values from 256->263 are magic values to
  	 * directly indicate a specific 802.1d priority.  This is used
  	 * to allow 802.1d priority to be passed directly in from VLAN
-@@ -990,10 +993,10 @@ unsigned int cfg80211_classify8021d(stru
+@@ -998,7 +1001,7 @@ unsigned int cfg80211_classify8021d(stru
+ 		if (!iph)
+ 			return 0;
  
- 	switch (skb->protocol) {
- 	case htons(ETH_P_IP):
--		dscp = ipv4_get_dsfield(ip_hdr(skb)) & 0xfc;
+-		dscp = ipv4_get_dsfield(iph) & 0xfc;
 +		dsfield = ipv4_get_dsfield(ip_hdr(skb)) & 0xfc;
  		break;
- 	case htons(ETH_P_IPV6):
--		dscp = ipv6_get_dsfield(ipv6_hdr(skb)) & 0xfc;
+ 	}
+ 	case htons(ETH_P_IPV6): {
+@@ -1010,7 +1013,7 @@ unsigned int cfg80211_classify8021d(stru
+ 		if (!ip6h)
+ 			return 0;
+ 
+-		dscp = ipv6_get_dsfield(ip6h) & 0xfc;
 +		dsfield = ipv6_get_dsfield(ipv6_hdr(skb)) & 0xfc;
  		break;
+ 	}
  	case htons(ETH_P_MPLS_UC):
- 	case htons(ETH_P_MPLS_MC): {
-@@ -1015,19 +1018,31 @@ unsigned int cfg80211_classify8021d(stru
+@@ -1033,19 +1036,31 @@ unsigned int cfg80211_classify8021d(stru
  		return 0;
  	}
  
@@ -134,7 +139,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  				ret = i;
  				goto out;
  			}
-@@ -1038,7 +1053,7 @@ unsigned int cfg80211_classify8021d(stru
+@@ -1056,7 +1071,7 @@ unsigned int cfg80211_classify8021d(stru
  	 * Most Significant Bits (MSBs) of the DSCP are used as the
  	 * corresponding L2 markings.
  	 */
@@ -143,7 +148,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  
  	/* Handle specific DSCP values for which the default mapping (as
  	 * described above) doesn't adhere to the intended usage of the DSCP
-@@ -1051,7 +1066,7 @@ unsigned int cfg80211_classify8021d(stru
+@@ -1069,7 +1084,7 @@ unsigned int cfg80211_classify8021d(stru
  	 * - Real-Time Interactive: CS4
  	 * - Signaling: CS5
  	 */
@@ -152,7 +157,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	case 10:
  	case 12:
  	case 14:
-@@ -1096,7 +1111,7 @@ unsigned int cfg80211_classify8021d(stru
+@@ -1114,7 +1129,7 @@ unsigned int cfg80211_classify8021d(stru
  out:
  	return array_index_nospec(ret, IEEE80211_NUM_TIDS);
  }

@@ -21,7 +21,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  			continue;
  
  		sp->last_link = link_id;
-@@ -5285,7 +5286,8 @@ static void mac80211_hwsim_unassign_vif_
+@@ -5291,7 +5292,8 @@ static void mac80211_hwsim_unassign_vif_
  	hwsim_check_chanctx_magic(ctx);
  
  	/* if we deactivate a link while associated suspend it first */
@@ -31,7 +31,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  		struct sk_buff *skb;
  
  		skb = ieee80211_nullfunc_get(hw, vif, link_conf->link_id, true);
-@@ -8377,6 +8379,8 @@ static int mac80211_hwsim_new_radio(stru
+@@ -8383,6 +8385,8 @@ static int mac80211_hwsim_new_radio(stru
  			      NL80211_EXT_FEATURE_AP_RESTRICTED_TWT);
  	wiphy_ext_feature_set(hw->wiphy,
  			      NL80211_EXT_FEATURE_CSA_BEACON_UPDATE);

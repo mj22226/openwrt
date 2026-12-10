@@ -234,7 +234,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  		return -EOPNOTSUPP;
 --- a/net/wireless/rdev-ops.h
 +++ b/net/wireless/rdev-ops.h
-@@ -1712,4 +1712,20 @@ rdev_set_epcs(struct cfg80211_registered
+@@ -1715,4 +1715,20 @@ rdev_set_epcs(struct cfg80211_registered
  	return ret;
  }
  

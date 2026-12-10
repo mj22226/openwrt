@@ -304,9 +304,9 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	if (!params.dont_wait_for_ack) {
  		msg = nlmsg_new(NLMSG_DEFAULT_SIZE, GFP_KERNEL);
  		if (!msg)
-@@ -19407,7 +19498,8 @@ static int nl80211_color_change(struct s
- 	if (!wdev->links[params.link_id].ap.beacon_interval)
- 		return -EINVAL;
+@@ -19411,7 +19502,8 @@ static int nl80211_color_change(struct s
+ 	if (!tb)
+ 		return -ENOMEM;
  
 -	err = nl80211_parse_beacon(rdev, info->attrs, &params.beacon_next,
 +	err = nl80211_parse_beacon(rdev, info->attrs, params.link_id,

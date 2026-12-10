@@ -26,7 +26,7 @@ Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 
 --- a/include/net/cfg80211.h
 +++ b/include/net/cfg80211.h
-@@ -3991,6 +3991,7 @@ struct cfg80211_update_ft_ies_params {
+@@ -3992,6 +3992,7 @@ struct cfg80211_update_ft_ies_params {
   * @link_id: for MLO, the link ID to transmit on, -1 if not given; note
   *	that the link ID isn't validated (much), it's in range but the
   *	link might not exist (or be used by the receiver STA)
@@ -34,7 +34,7 @@ Signed-off-by: Johannes Berg <johannes.berg@intel.com>
   */
  struct cfg80211_mgmt_tx_params {
  	struct ieee80211_channel *chan;
-@@ -4003,6 +4004,7 @@ struct cfg80211_mgmt_tx_params {
+@@ -4004,6 +4005,7 @@ struct cfg80211_mgmt_tx_params {
  	int n_csa_offsets;
  	const u16 *csa_offsets;
  	int link_id;
@@ -42,7 +42,7 @@ Signed-off-by: Johannes Berg <johannes.berg@intel.com>
  };
  
  /**
-@@ -9479,6 +9481,7 @@ void cfg80211_conn_failed(struct net_dev
+@@ -9480,6 +9482,7 @@ void cfg80211_conn_failed(struct net_dev
   * @flags: flags, as defined in &enum nl80211_rxmgmt_flags
   * @rx_tstamp: Hardware timestamp of frame RX in nanoseconds
   * @ack_tstamp: Hardware timestamp of ack TX in nanoseconds
@@ -50,7 +50,7 @@ Signed-off-by: Johannes Berg <johannes.berg@intel.com>
   */
  struct cfg80211_rx_info {
  	int freq;
-@@ -9490,6 +9493,7 @@ struct cfg80211_rx_info {
+@@ -9491,6 +9494,7 @@ struct cfg80211_rx_info {
  	u32 flags;
  	u64 rx_tstamp;
  	u64 ack_tstamp;
@@ -68,7 +68,7 @@ Signed-off-by: Johannes Berg <johannes.berg@intel.com>
  };
  
  /* policy for the key attributes */
-@@ -14858,6 +14859,9 @@ static int nl80211_tx_mgmt(struct sk_buf
+@@ -14859,6 +14860,9 @@ static int nl80211_tx_mgmt(struct sk_buf
  	    !(wdev->valid_links & BIT(params.link_id)))
  		return -EINVAL;
  
@@ -78,7 +78,7 @@ Signed-off-by: Johannes Berg <johannes.berg@intel.com>
  	params.buf = nla_data(info->attrs[NL80211_ATTR_FRAME]);
  	params.len = nla_len(info->attrs[NL80211_ATTR_FRAME]);
  
-@@ -22003,7 +22007,9 @@ int nl80211_send_mgmt(struct cfg80211_re
+@@ -22004,7 +22008,9 @@ int nl80211_send_mgmt(struct cfg80211_re
  	    (info->ack_tstamp && nla_put_u64_64bit(msg,
  						   NL80211_ATTR_TX_HW_TIMESTAMP,
  						   info->ack_tstamp,

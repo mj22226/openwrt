@@ -284,7 +284,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
   */
 --- a/net/wireless/core.h
 +++ b/net/wireless/core.h
-@@ -646,6 +646,7 @@ int cfg80211_parse_tclas(const u8 *elems
+@@ -654,6 +654,7 @@ int cfg80211_parse_tclas(const u8 *elems
  			 struct cfg80211_tclas *out, u8 n_tclas,
  			 enum cfg80211_tclas_processing *processing);
  int cfg80211_parse_tclas_mask(const u8 *elems, size_t len, u32 *fields);
@@ -294,7 +294,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  
 --- a/net/wireless/nl80211.c
 +++ b/net/wireless/nl80211.c
-@@ -18441,6 +18441,7 @@ nl80211_parse_scs_desc(struct nlattr *at
+@@ -18442,6 +18442,7 @@ nl80211_parse_scs_desc(struct nlattr *at
  	}
  
  	desc->tclas_processing = processing;

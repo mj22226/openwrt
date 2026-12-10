@@ -44,7 +44,7 @@ Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 
 --- a/net/wireless/core.h
 +++ b/net/wireless/core.h
-@@ -443,8 +443,9 @@ void cfg80211_sme_abandon_assoc(struct w
+@@ -451,8 +451,9 @@ void cfg80211_sme_abandon_assoc(struct w
  
  /* internal helpers */
  bool cfg80211_supported_cipher_suite(struct wiphy *wiphy, u32 cipher);

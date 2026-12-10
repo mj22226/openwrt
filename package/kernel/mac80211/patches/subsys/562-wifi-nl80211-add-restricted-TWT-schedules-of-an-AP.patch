@@ -238,7 +238,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  	__NL80211_BROADCAST_TWT_ATTR_LAST,
 --- a/net/mac80211/cfg.c
 +++ b/net/mac80211/cfg.c
-@@ -6615,7 +6615,8 @@ ieee80211_adv_ttlm_cancel(struct wiphy *
+@@ -6629,7 +6629,8 @@ ieee80211_adv_ttlm_cancel(struct wiphy *
  static int
  ieee80211_add_btwt(struct wiphy *wiphy, struct net_device *dev,
  		   unsigned int link_id,
@@ -248,7 +248,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  {
  	struct ieee80211_sub_if_data *sdata = IEEE80211_DEV_TO_SUB_IF(dev);
  	struct ieee80211_link_data *link;
-@@ -6624,7 +6625,7 @@ ieee80211_add_btwt(struct wiphy *wiphy,
+@@ -6638,7 +6639,7 @@ ieee80211_add_btwt(struct wiphy *wiphy,
  	if (!link)
  		return -ENOLINK;
  
@@ -489,7 +489,7 @@ Signed-off-by: Felix Fietkau <nbd@nbd.name>
  {
 --- a/net/wireless/rdev-ops.h
 +++ b/net/wireless/rdev-ops.h
-@@ -1672,14 +1672,16 @@ rdev_adv_ttlm_cancel(struct cfg80211_reg
+@@ -1675,14 +1675,16 @@ rdev_adv_ttlm_cancel(struct cfg80211_reg
  static inline int
  rdev_add_btwt(struct cfg80211_registered_device *rdev,
  	      struct net_device *dev, unsigned int link_id,
